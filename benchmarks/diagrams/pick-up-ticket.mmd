@@ -1,0 +1,9 @@
+flowchart LR
+  A["<b>Find next</b><br/><span style='font-size:13px;color:#64748b'>jira_search</span>"]
+  B["<b>Read it</b><br/><span style='font-size:13px;color:#64748b'>jira_get_issue</span>"]
+  C["<b>Check blockers</b><br/><span style='font-size:13px;color:#64748b'>jira_get_links</span>"]
+  D["<b>Available states</b><br/><span style='font-size:13px;color:#64748b'>jira_get_transitions</span>"]
+  E["<b>Move to In Progress</b><br/><span style='font-size:13px;color:#64748b'>jira_transition_issue</span>"]
+  F["<b>Note the plan</b><br/><span style='font-size:13px;color:#64748b'>jira_add_comment</span>"]
+  A ==> B ==> C
+  D ==> E ==> F

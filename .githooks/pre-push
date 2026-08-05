@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Team-shared pre-push hook for claude-mcp-servers.
+#
+# Chains the developer's personal pre-push hook (if any) first, then runs the
+# README-consistency check. Either failing blocks the push.
+#
+# Why chain: core.hooksPath is exclusive, so pointing it at .githooks would
+# otherwise SHADOW a personal .git/hooks/pre-push (e.g. the one claude-os
+# bootstrap deploys to every repo: branch check, lint, tests, PII scan).
+# Running it first preserves that coverage; the README check runs on top as
+# the always-runs defense for server tool-count / README drift.
+#
+# Activate once per clone: scripts/setup-hooks.sh (sets core.hooksPath=.githooks).
+# Bypass (rare): git push --no-verify
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+
+# 1. Run the developer's personal pre-push hook first if present.
+if [ -x "$ROOT/.git/hooks/pre-push" ]; then
+    "$ROOT/.git/hooks/pre-push" "$@" || exit $?
+fi
+
+# 2. Team's always-runs check.
+python3 "$ROOT/scripts/check_readme_consistency.py" --base origin/main

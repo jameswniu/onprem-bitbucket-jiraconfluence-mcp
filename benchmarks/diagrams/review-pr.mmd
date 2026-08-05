@@ -1,0 +1,9 @@
+flowchart LR
+  A["<b>Your queue</b><br/><span style='font-size:13px;color:#64748b'>bb_my_prs</span>"]
+  B["<b>PR details</b><br/><span style='font-size:13px;color:#64748b'>bb_get_pr</span>"]
+  C["<b>The diff</b><br/><span style='font-size:13px;color:#64748b'>bb_get_pr_diff</span>"]
+  D["<b>Comment threads</b><br/><span style='font-size:13px;color:#64748b'>bb_list_pr_comments</span>"]
+  E["<b>Leave feedback</b><br/><span style='font-size:13px;color:#64748b'>bb_post_comment</span>"]
+  F["<b>Approve</b><br/><span style='font-size:13px;color:#64748b'>bb_approve_pr</span>"]
+  A ==> B ==> C
+  D ==> E ==> F

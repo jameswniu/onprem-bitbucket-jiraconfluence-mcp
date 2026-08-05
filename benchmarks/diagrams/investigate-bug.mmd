@@ -1,0 +1,9 @@
+flowchart LR
+  A["<b>The report</b><br/><span style='font-size:13px;color:#64748b'>jira_get_issue</span>"]
+  B["<b>Related items</b><br/><span style='font-size:13px;color:#64748b'>jira_get_links</span>"]
+  C["<b>Find the PR</b><br/><span style='font-size:13px;color:#64748b'>bb_list_prs</span>"]
+  D["<b>What changed</b><br/><span style='font-size:13px;color:#64748b'>bb_get_pr_diff</span>"]
+  E["<b>Search the docs</b><br/><span style='font-size:13px;color:#64748b'>confluence_search</span>"]
+  F["<b>Read context</b><br/><span style='font-size:13px;color:#64748b'>confluence_get_page</span>"]
+  A ==> B ==> C
+  D ==> E ==> F

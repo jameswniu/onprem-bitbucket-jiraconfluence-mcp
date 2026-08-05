@@ -1,0 +1,9 @@
+# Runtime deps for the remote (streamable-http + Auth0) deployment of the
+# atlassian MCP server. The stdio/local install (setup.sh) provisions mcp +
+# requests + websocket separately; this pins the full set for the container.
+# mcp pulls uvicorn / starlette / pydantic / anyio / httpx transitively.
+mcp==1.26.0
+requests==2.33.0
+websocket-client==1.9.0
+PyJWT==2.12.1
+cryptography==46.0.5
