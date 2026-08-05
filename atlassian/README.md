@@ -105,12 +105,99 @@ The default transport is stdio, which is what Claude Code and Claude Desktop use
 
 With the three Auth0 vars set, the server runs as an OAuth 2.1 resource server: it validates the inbound RS256 bearer JWT (signature via the tenant JWKS, plus audience and issuer) and advertises `/.well-known/oauth-protected-resource` so the connector can discover the authorization server. The DNS-rebinding host guard is disabled in this mode, since the inbound Host header behind a tunnel or load balancer is the public hostname and every request is already gated by the bearer token over TLS. An unauthenticated `GET /health` returns `{"status":"ok"}` for a load-balancer or container liveness probe, and `GET /logo.png` serves the connector icon that the server advertises in `serverInfo.icons` (MCP spec 2025-11-25 / ABC-123). Claude Desktop renders that icon for local servers; claude.ai's custom-connector list does not yet (it shows a default placeholder for every custom connector), so the declaration is forward-prep. Swap the logo by replacing `logo.png`. The `Dockerfile` builds the containerized remote image; no secrets are baked in (all creds are injected at runtime).
 
+## Setting up the remote connector
+
+The server validates RS256 bearer tokens; it does not issue them. You supply an OIDC provider
+that does. This was built and tested against Auth0, and any provider that issues RS256 JWTs with
+a matching audience should work.
+
+### Before you start
+
+- **A public HTTPS URL** for `/mcp`. The vendor's cloud calls your server, not the user's
+  browser, so a VPN-only or localhost address cannot work. An `ngrok` reserved domain or
+  `cloudflared tunnel --url http://localhost:8099` is enough to pilot; a stable hostname behind
+  a load balancer is what you want permanently.
+- **Network line of sight** from wherever the server runs to your on-prem Bitbucket.
+- **An OIDC provider** you can create an application and an API in.
+
+### One value ties it all together
+
+`ATLASSIAN_MCP_PUBLIC_URL` is load-bearing in two places at once, and they must agree exactly:
+
+1. It becomes the host in the `WWW-Authenticate` `resource_metadata` pointer, so it has to be
+   publicly reachable.
+2. The client forwards it to your provider as the RFC 8707 `resource` parameter, so it must
+   equal the provider's API identifier character for character.
+
+Set `ATLASSIAN_MCP_AUDIENCE` to that same value.
+
+### Provider setup, using Auth0 as the worked example
+
+1. **Create an Application**, type Regular Web Application. Add the callback URL for each client
+   you plan to connect (see the table below). Its Client ID and Secret go into the client's
+   connector settings. The server never sees the secret; it only needs the domain and audience.
+2. **Create an API** whose Identifier is exactly your public `/mcp` URL, signing algorithm RS256.
+3. **Grant the application access to that API.** In Auth0 this is the API's Application Access
+   tab, toggling the app row on. Newer tenants enforce this for authorization-code flows too, and
+   skipping it produces gotcha 2 below.
+
+Then run the server with `ATLASSIAN_MCP_TRANSPORT=streamable-http` plus the three Auth0 vars.
+
+### Client callbacks
+
+| Client | Callback URL to allow |
+|---|---|
+| claude.ai | `https://claude.ai/api/mcp/auth_callback` |
+| ChatGPT | `https://chatgpt.com/connector/oauth/<connectorId>`, unique per connector |
+
+The ChatGPT one has a trap worth knowing about. The `<connectorId>` is case sensitive, it
+changes whenever you delete and recreate the connector, and a capital `I` and a lowercase `l`
+are indistinguishable in most fonts. Do not retype it. Copy the exact URI out of the provider's
+callback-mismatch error, which echoes the `redirect_uri` it received, and paste that. A single
+wrong character fails while looking correct.
+
+Also set ChatGPT's permission prompt to at least "Important changes." Its "Never" setting lets a
+read-write server fire mutating tools unprompted under one identity, which is why
+`ATLASSIAN_MCP_READONLY` exists.
+
+### Three failures, in the order you will meet them
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Provider rejects with "Service not found: `<url>`" | No API matches the requested resource | Create an API whose identifier equals your public `/mcp` URL exactly |
+| "Client `<id>` is not authorized to access resource server `<url>`" | The app was never granted access to that API | Grant it on the API's Application Access tab |
+| Client says it authorized but the connector errored, and the server logs `Invalid Host header` with a 421 | The DNS-rebinding guard rejects the public Host header behind a proxy | Already handled: the server disables that guard in OAuth mode, since the bearer token over TLS is the real gate |
+
+### Debugging without a browser
+
+Check what the server advertises, and that it challenges correctly:
+
+```bash
+curl -v https://<your-host>/mcp                                     # expect 401 + WWW-Authenticate
+curl -s https://<your-host>/.well-known/oauth-protected-resource/mcp | jq .
+curl -s https://<your-host>/health                                  # {"status":"ok"}
+```
+
+Replay the client's own authorize call to see the provider's verbatim rejection. A `Location`
+carrying `?error=...&error_description=...` is your answer; one pointing at the login page means
+the authorize step is clean:
+
+```bash
+curl -s -o /dev/null -w "%{redirect_url}\n" \
+  "https://<AUTH0_DOMAIN>/authorize?response_type=code\
+&client_id=<CLIENT_ID>\
+&redirect_uri=https://claude.ai/api/mcp/auth_callback\
+&resource=<your public /mcp URL>\
+&scope=openid+profile+email\
+&code_challenge=<S256_CHALLENGE>&code_challenge_method=S256&state=test"
+```
+
 ## Audit log
 
 Every tool call emits one structured JSON line to stderr, on both transports:
 
 ```
-AUDIT {"ts":"2026-08-05T09:11:28.977+00:00","event":"tool_call","tool":"bb_get_pr","subject":"auth0|68f2c1","client_id":"91JgFSZwPP5V","mcp_client":"claude-ai","mcp_client_version":"0.1.0","outcome":"ok","duration_ms":151.2}
+AUDIT {"ts":"2026-08-05T09:11:28.977+00:00","event":"tool_call","tool":"bb_get_pr","subject":"auth0|000000","client_id":"abc123XYZ","mcp_client":"claude-ai","mcp_client_version":"0.1.0","outcome":"ok","duration_ms":151.2}
 ```
 
 | Field | Source | Empty when |

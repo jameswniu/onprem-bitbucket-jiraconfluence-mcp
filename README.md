@@ -194,7 +194,7 @@ Be honest about the limit: this design still holds long-lived Atlassian credenti
 Handing an org one shared endpoint raises a fair question: who actually used this, and through what. Every tool call writes a single structured line to stderr, ready to ship to a SIEM without parsing:
 
 ```json
-AUDIT {"ts":"2026-08-05T09:11:28.977+00:00","event":"tool_call","tool":"bb_get_pr","subject":"auth0|68f2c1","client_id":"91JgFSZwPP5V","mcp_client":"claude-ai","mcp_client_version":"0.1.0","outcome":"ok","duration_ms":151.2}
+AUDIT {"ts":"2026-08-05T09:11:28.977+00:00","event":"tool_call","tool":"bb_get_pr","subject":"auth0|000000","client_id":"abc123XYZ","mcp_client":"claude-ai","mcp_client_version":"0.1.0","outcome":"ok","duration_ms":151.2}
 ```
 
 | Field | Where it comes from | Answers |
