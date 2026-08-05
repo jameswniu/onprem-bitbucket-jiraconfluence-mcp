@@ -1,23 +1,23 @@
 # On-Prem Bitbucket MCP Server, plus a Leaner Jira and Confluence
 
-Atlassian's official Model Context Protocol (MCP) server requires an Atlassian Cloud site. Bitbucket Data Center and Server cannot reach it at all, which leaves self-hosted teams on raw REST. This repo closes that gap, and on the Cloud products Atlassian does cover it adds auto-pagination, verbatim error detail, static auth and an audit trail.
+Atlassian's official Model Context Protocol (MCP) server requires an Atlassian Cloud site, so **Bitbucket Data Center and Server cannot reach it at all**, which leaves self-hosted teams on raw REST. This repo closes that gap, and on the Cloud products Atlassian does cover it adds auto-pagination, verbatim error detail, static auth and an audit trail.
 
 This repo is a server and a case study. The official MCP's limits come from Atlassian's own docs and issue tracker: no Bitbucket Data Center, OAuth that expires in under an hour, silent truncation. The token, latency and reliability numbers are measured, against the raw REST this server wraps. `atlassian` is the worked example, but the argument generalizes to any API you'd wrap.
 
 Use this if any of the following is true:
 
-- Your Bitbucket is Data Center or Server. No official MCP reaches it, because self-hosted speaks a different API (`/rest/api/1.0`) that Cloud support does not carry over to.
-- Your agents burn context on Atlassian reads. A typical read here is 60 to 78% smaller than the same read over raw REST, which is 2,013 input tokens saved per call.
-- You have to answer who used an AI tool against your Atlassian data. Every call logs the person, the AI client and version, the tool, and an ISO 8601 timestamp.
+- **Bitbucket Data Center or Server.** No official MCP reaches it, because self-hosted speaks a different API (`/rest/api/1.0`) that Cloud support does not carry over to.
+- **Context burn on Atlassian reads.** A typical read here is **60 to 78% smaller** than the same read over raw REST, which is 2,013 input tokens saved per call.
+- **No answer for who used what.** Every call logs the person, the AI client and version, the tool, and an ISO 8601 timestamp.
 
-Skip it if you are all-Cloud and the official server already fits you.
+**Skip it** if you are all-Cloud and the official server already fits you.
 
 One codebase, two transports, so the same 58 tools reach two very different audiences:
 
 - **stdio** for coding agents on your own machine, which is how Claude Code and other local clients connect.
 - **remote OAuth 2.1** for one container you deploy once, exposing `/mcp` as an RS256 bearer resource server so the whole org connects with a single URL.
 
-Verified on Claude Code, claude.ai and ChatGPT. Latency matches calling REST directly (median per read: Bitbucket 151.2 vs 151.1 ms, Jira 292.1 vs 292.1 ms, Confluence 114.0 vs 114.0 ms), because the same upstream HTTP call runs either way and the trimming is sub-millisecond and in-process.
+**Verified on Claude Code, claude.ai and ChatGPT.** Latency matches calling REST directly (median per read: Bitbucket 151.2 vs 151.1 ms, Jira 292.1 vs 292.1 ms, Confluence 114.0 vs 114.0 ms), because the same upstream HTTP call runs either way and the trimming is sub-millisecond and in-process.
 
 ## Two gaps, not one
 
