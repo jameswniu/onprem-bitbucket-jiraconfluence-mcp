@@ -292,6 +292,6 @@ A.confluence_delete_comment(comment_id=cid, comment_type='inline')
 
 ## Repo
 
-`https://github.com/jameswniu/onprem-bitbucket-jiraconfluence-mcp
+`https://github.com/jameswniu/onprem-prod-bitbucket-atlassian-mcp
 
 Push to `origin/main` after editing.

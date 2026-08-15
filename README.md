@@ -240,8 +240,8 @@ Python 3 with the `venv` module has to be present. Setup builds a virtualenv and
 Run the installer. It copies the server, builds the venv, and wires your client config:
 
 ```bash
-git clone https://github.com/jameswniu/onprem-bitbucket-jiraconfluence-mcp
-cd onprem-bitbucket-jiraconfluence-mcp
+git clone https://github.com/jameswniu/onprem-prod-bitbucket-atlassian-mcp
+cd onprem-prod-bitbucket-atlassian-mcp
 bash atlassian/setup.sh
 ```
 
