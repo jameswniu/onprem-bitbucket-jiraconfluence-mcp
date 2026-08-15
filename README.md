@@ -8,7 +8,6 @@
 
 <br/>
 
-<img alt="golden repo" src="https://img.shields.io/badge/%E2%98%85-golden_repo-d4a017?style=flat-square&labelColor=0c1013">
 <img alt="server FastMCP" src="https://img.shields.io/badge/server-FastMCP-dfe3e0?style=flat-square&labelColor=0c1013">
 <img alt="transports stdio plus OAuth 2.1" src="https://img.shields.io/badge/transports-stdio_+_OAuth_2.1-8f9491?style=flat-square&labelColor=0c1013">
 <img alt="58 tools across 3 products" src="https://img.shields.io/badge/tools-58_across_3_products-8f9491?style=flat-square&labelColor=0c1013">
