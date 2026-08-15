@@ -1,4 +1,33 @@
-# On-Prem Bitbucket MCP Server, plus a Leaner Jira and Confluence
+<p align="center">
+  <img src="assets/hero.svg" alt="Self-hosted Bitbucket MCP server for AI agents, plus a leaner Jira and Confluence: 58 tools over FastMCP stdio or one OAuth 2.1 connector URL, every call audit-logged; measured median token savings of 60.5 percent against the raw REST it wraps, at latency parity" width="100%">
+</p>
+
+<div align="center">
+
+<b><font size="6">On-Prem Atlassian MCP</font></b>
+
+<br/>
+
+<img alt="golden repo" src="https://img.shields.io/badge/%E2%98%85-golden_repo-d4a017?style=flat-square&labelColor=0c1013">
+<img alt="server FastMCP" src="https://img.shields.io/badge/server-FastMCP-dfe3e0?style=flat-square&labelColor=0c1013">
+<img alt="transports stdio plus OAuth 2.1" src="https://img.shields.io/badge/transports-stdio_+_OAuth_2.1-8f9491?style=flat-square&labelColor=0c1013">
+<img alt="58 tools across 3 products" src="https://img.shields.io/badge/tools-58_across_3_products-8f9491?style=flat-square&labelColor=0c1013">
+<img alt="measured 23 ops vs raw REST" src="https://img.shields.io/badge/measured-23_ops_vs_raw_REST-8f9491?style=flat-square&labelColor=0c1013">
+<img alt="license GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8f9491?style=flat-square&labelColor=0c1013">
+
+<br/><br/>
+
+<strong>Self-hosted Bitbucket for AI agents, the server the official MCP left out.</strong><br/>
+One codebase, two transports, three products: responses trimmed to what a model<br/>
+needs, pagination that cannot lie, and every call attributable to a person and a tool.
+
+<br/>
+
+<code>one server -> two transports -> three products</code>
+
+</div>
+
+---
 
 Atlassian's official Model Context Protocol (MCP) server requires an Atlassian Cloud site, so **Bitbucket Data Center and Server cannot reach it at all**, which leaves self-hosted teams on raw REST. This repo closes that gap, and on the Cloud products Atlassian does cover it adds auto-pagination, verbatim error detail, static auth and an audit trail.
 
@@ -18,6 +47,12 @@ One codebase, two transports, so the same 58 tools reach two very different audi
 - **remote OAuth 2.1** for one container you deploy once, exposing `/mcp` as an RS256 bearer resource server so the whole org connects with a single URL.
 
 **Verified on Claude Code, claude.ai and ChatGPT.** Latency matches calling REST directly (median per read: Bitbucket 151.2 vs 151.1 ms, Jira 292.1 vs 292.1 ms, Confluence 114.0 vs 114.0 ms), because the same upstream HTTP call runs either way and the trimming is sub-millisecond and in-process.
+
+## Architecture
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="Architecture: local agents over stdio and org clients over an OAuth 2.1 connector URL reach one server that wraps Bitbucket Data Center, Jira, and Confluence, trimming responses, auto-paginating, and audit-logging every call; the official Cloud-only MCP cannot reach Data Center at all" width="100%">
+</p>
 
 ## Two gaps, not one
 
@@ -48,6 +83,10 @@ Four things a custom server does better on the two products Atlassian does cover
 If the official MCP doesn't fit, the next question is whether a custom server beats calling the REST API directly. It does.
 
 The measurement: 23 read operations, 5 runs each, medians per op, taken 2026-06-20 against a live instance. Both arms are this server against the raw upstream REST it wraps. `benchmarks/run_benchmark.py` regenerates the tables; the prose here is what they mean for you.
+
+<p align="center">
+  <img src="assets/token_savings.svg" alt="Token savings per operation, MCP versus raw REST, across 23 measured operations on Bitbucket, Jira, and Confluence: most reads save 20 to 99 percent, two operations save nothing and are reported anyway" width="100%">
+</p>
 
 ### What you actually save
 

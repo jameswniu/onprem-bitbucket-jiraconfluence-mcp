@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Token savings per operation, MCP versus raw REST, across 23 measured operations on Bitbucket, Jira, and Confluence: most reads save 20 to 99 percent, two operations save nothing and are reported anyway" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+  <linearGradient id="bgv" x1="0" y1="0" x2="0.75" y2="1">
+    <stop offset="0" stop-color="#12161c"/><stop offset="0.55" stop-color="#0c1013"/><stop offset="1" stop-color="#080a0d"/>
+  </linearGradient>
+  <pattern id="dotv" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.7" fill="#161d26"/></pattern>
+  <linearGradient id="ndv" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#19212b"/><stop offset="1" stop-color="#111820"/>
+  </linearGradient>
+  <linearGradient id="rlv" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4c9aff" stop-opacity="0.95"/><stop offset="1" stop-color="#4c9aff" stop-opacity="0"/>
+  </linearGradient>
+  <marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6673"/></marker>
+  <marker id="argv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#199e70"/></marker>
+  <marker id="arov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d95926"/></marker>
+  <marker id="arbv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4c9aff"/></marker>
+</defs>
+<rect x="0" y="0" width="900" height="560" fill="url(#bgv)"/>
+<rect x="0" y="0" width="900" height="560" fill="url(#dotv)"/>
+<text x="36" y="42" fill="#4c9aff" font-size="15" font-weight="700" letter-spacing="3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">MEASURED</text>
+<text x="36" y="78" fill="#f3f6f9" font-size="25" font-weight="700">Token savings per operation, MCP vs raw REST</text>
+<rect x="36" y="92" width="130" height="2.5" fill="url(#rlv)"/>
+<line x1="70" y1="440" x2="840" y2="440" stroke="#1e2731" stroke-width="1"/>
+<text x="60" y="445.0" fill="#5c6773" font-size="12" text-anchor="end" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0%</text>
+<line x1="70" y1="368" x2="840" y2="368" stroke="#1e2731" stroke-width="1"/>
+<text x="60" y="372.5" fill="#5c6773" font-size="12" text-anchor="end" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">25%</text>
+<line x1="70" y1="295" x2="840" y2="295" stroke="#1e2731" stroke-width="1"/>
+<text x="60" y="300.0" fill="#5c6773" font-size="12" text-anchor="end" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">50%</text>
+<line x1="70" y1="222" x2="840" y2="222" stroke="#1e2731" stroke-width="1"/>
+<text x="60" y="227.5" fill="#5c6773" font-size="12" text-anchor="end" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">75%</text>
+<line x1="70" y1="150" x2="840" y2="150" stroke="#1e2731" stroke-width="1"/>
+<text x="60" y="155.0" fill="#5c6773" font-size="12" text-anchor="end" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">100%</text>
+<line x1="70" y1="265" x2="840" y2="265" stroke="#5c6773" stroke-width="1.2" stroke-dasharray="4 5"/>
+<text x="842" y="268.55" fill="#9aa5b1" font-size="12" text-anchor="end" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">median 60.5%</text>
+<rect x="84" y="153.5" width="24" height="286.5" fill="#4c9aff" fill-opacity="0.9" rx="2"/>
+<rect x="117" y="160.2" width="24" height="279.8" fill="#4c9aff" fill-opacity="0.9" rx="2"/>
+<rect x="150" y="173.5" width="24" height="266.5" fill="#4c9aff" fill-opacity="0.9" rx="2"/>
+<rect x="183" y="188.0" width="24" height="252.0" fill="#d95926" fill-opacity="0.9" rx="2"/>
+<rect x="216" y="189.4" width="24" height="250.6" fill="#d95926" fill-opacity="0.9" rx="2"/>
+<rect x="249" y="215.2" width="24" height="224.8" fill="#d95926" fill-opacity="0.9" rx="2"/>
+<rect x="282" y="235.8" width="24" height="204.2" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="315" y="237.3" width="24" height="202.7" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="348" y="239.6" width="24" height="200.4" fill="#d95926" fill-opacity="0.9" rx="2"/>
+<rect x="381" y="239.9" width="24" height="200.1" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="414" y="264.6" width="24" height="175.4" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="447" y="266.3" width="24" height="173.7" fill="#d95926" fill-opacity="0.9" rx="2"/>
+<rect x="480" y="297.6" width="24" height="142.4" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="513" y="313.0" width="24" height="127.0" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="546" y="338.2" width="24" height="101.8" fill="#d95926" fill-opacity="0.9" rx="2"/>
+<rect x="579" y="360.5" width="24" height="79.5" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="612" y="371.3" width="24" height="68.7" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="645" y="376.5" width="24" height="63.5" fill="#4c9aff" fill-opacity="0.9" rx="2"/>
+<rect x="678" y="380.6" width="24" height="59.4" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="711" y="380.6" width="24" height="59.4" fill="#199e70" fill-opacity="0.9" rx="2"/>
+<rect x="744" y="437.5" width="24" height="2.5" fill="#4c9aff" fill-opacity="0.9" rx="2"/>
+<rect x="777" y="437.5" width="24" height="2.5" fill="#4c9aff" fill-opacity="0.9" rx="2"/>
+<rect x="810" y="437.5" width="24" height="2.5" fill="#4c9aff" fill-opacity="0.9" rx="2"/>
+<text x="84" y="462" fill="#7d8896" font-size="13" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">each column is one operation, sorted by savings; the two flat columns are the ops raw REST already served minimally</text>
+<rect x="620" y="118" width="12" height="12" fill="#4c9aff" rx="2"/>
+<text x="638" y="128" fill="#9aa5b1" font-size="13" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Bitbucket</text>
+<rect x="716" y="118" width="12" height="12" fill="#d95926" rx="2"/>
+<text x="734" y="128" fill="#9aa5b1" font-size="13" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Jira</text>
+<rect x="812" y="118" width="12" height="12" fill="#199e70" rx="2"/>
+<text x="830" y="128" fill="#9aa5b1" font-size="13" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Confluence</text>
+<text x="36" y="500" fill="#7d8896" font-size="15" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Read operations dominate the win: response trimming removes avatar URLs, null fields and metadata the model</text>
+<text x="36" y="522" fill="#7d8896" font-size="15" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">never needed. Latency is unchanged because the same upstream call runs either way; the trim is in-process.</text>
+</svg>
