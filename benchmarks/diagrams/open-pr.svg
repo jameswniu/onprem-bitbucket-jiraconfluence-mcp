@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 973 326" role="img" aria-label="bb_list_branches then bb_get_pr_diff then jira_get_issue then bb_create_pr then jira_transition_issue" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12161c"/><stop offset="1" stop-color="#080a0d"/></linearGradient></defs>
+<rect width="973" height="326" fill="url(#g)"/>
+<rect x="12" y="30" width="310" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="167" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Confirm branch</text>
+<text x="167" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_list_branches</text>
+<line x1="328" y1="78" x2="350" y2="78" stroke="#7d8896" stroke-width="3"/>
+<path d="M 350 71 L 362 78 L 350 85 Z" fill="#7d8896"/>
+<rect x="364" y="30" width="278" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="503" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Sanity check</text>
+<text x="503" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_get_pr_diff</text>
+<line x1="648" y1="78" x2="670" y2="78" stroke="#7d8896" stroke-width="3"/>
+<path d="M 670 71 L 682 78 L 670 85 Z" fill="#7d8896"/>
+<rect x="684" y="30" width="278" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="822" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">The ticket</text>
+<text x="822" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_get_issue</text>
+<rect x="12" y="200" width="245" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="135" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Open the PR</text>
+<text x="135" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_create_pr</text>
+<line x1="263" y1="248" x2="285" y2="248" stroke="#7d8896" stroke-width="3"/>
+<path d="M 285 241 L 297 248 L 285 255 Z" fill="#7d8896"/>
+<rect x="299" y="200" width="391" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="495" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Move to In Review</text>
+<text x="495" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_transition_issue</text>
+<path d="M 822 126 V 163 H 135 V 196" fill="none" stroke="#7d8896" stroke-width="3"/>
+<path d="M 128 186 L 135 198 L 142 186 Z" fill="#7d8896"/>
+</svg>

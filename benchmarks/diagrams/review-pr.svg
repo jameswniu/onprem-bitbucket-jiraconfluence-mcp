@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1022 326" role="img" aria-label="bb_my_prs then bb_get_pr then bb_get_pr_diff then bb_list_pr_comments then bb_post_comment then bb_approve_pr" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12161c"/><stop offset="1" stop-color="#080a0d"/></linearGradient></defs>
+<rect width="1022" height="326" fill="url(#g)"/>
+<rect x="12" y="30" width="208" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="116" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Your queue</text>
+<text x="116" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_my_prs</text>
+<line x1="226" y1="78" x2="248" y2="78" stroke="#7d8896" stroke-width="3"/>
+<path d="M 248 71 L 260 78 L 248 85 Z" fill="#7d8896"/>
+<rect x="262" y="30" width="208" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="366" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">PR details</text>
+<text x="366" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_get_pr</text>
+<line x1="476" y1="78" x2="498" y2="78" stroke="#7d8896" stroke-width="3"/>
+<path d="M 498 71 L 510 78 L 498 85 Z" fill="#7d8896"/>
+<rect x="512" y="30" width="278" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="651" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">The diff</text>
+<text x="651" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_get_pr_diff</text>
+<rect x="12" y="200" width="358" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="191" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Comment threads</text>
+<text x="191" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_list_pr_comments</text>
+<line x1="376" y1="248" x2="398" y2="248" stroke="#7d8896" stroke-width="3"/>
+<path d="M 398 241 L 410 248 L 398 255 Z" fill="#7d8896"/>
+<rect x="412" y="200" width="294" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="559" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Leave feedback</text>
+<text x="559" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_post_comment</text>
+<line x1="712" y1="248" x2="734" y2="248" stroke="#7d8896" stroke-width="3"/>
+<path d="M 734 241 L 746 248 L 734 255 Z" fill="#7d8896"/>
+<rect x="748" y="200" width="262" height="96" fill="#141d27" stroke="#4c9aff" stroke-width="2.5"/>
+<text x="879" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Approve</text>
+<text x="879" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">bb_approve_pr</text>
+<path d="M 651 126 V 163 H 191 V 196" fill="none" stroke="#7d8896" stroke-width="3"/>
+<path d="M 184 186 L 191 198 L 198 186 Z" fill="#7d8896"/>
+</svg>

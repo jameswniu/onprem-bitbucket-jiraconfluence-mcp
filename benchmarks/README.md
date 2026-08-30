@@ -43,22 +43,19 @@ This is NOT wired into the pre-push hook. Re-run it when the tool surface or a t
 
 ## Regenerating the workflow diagrams
 
-The case-study workflow diagrams live in `diagrams/` as mermaid `.mmd` sources. After editing one, re-render it to PNG with mermaid-cli:
+The five case-study strips in the root README are hand-authored SVGs, emitted by one script that is their single source of truth:
 
 ```bash
-cd benchmarks/diagrams
-for n in review-pr open-pr pick-up-ticket investigate-bug update-runbook; do
-  mmdc -i "$n.mmd" -o "$n.png" -c mermaid-config.json -b white -s 2
-done
+python3 benchmarks/diagrams/generate_diagrams.py
 ```
 
-`mermaid-config.json` carries the shared theme plus `securityLevel: loose` (the styled node labels use inline HTML). Commit each regenerated `.png` next to its `.mmd`.
+It writes the committed `.svg` files beside itself and prints the `width` each root-README `<img>` tag should carry. To change a workflow, edit the `WORKFLOWS` dict in the script, re-run it, and commit script and SVGs together; never hand-edit an SVG. The earlier mermaid `.mmd` sources and rendered PNGs are gone, and with them mermaid-cli as a dependency.
 
-Two rules keep these legible, and both are easy to undo by accident.
+Two rules keep the strips legible, and the script enforces both.
 
-**Three nodes per row, not six.** A README image is capped at GitHub's content column, about 1012 px, so anything wider is downscaled to fit and the render font cancels out: raising the font widens the diagram, which then downscales harder, and the text arrives the same size. Fewer nodes per row is the only lever that moves it. Mermaid will not wrap a linear chain, so each flow is written as two disconnected chains (`A ==> B ==> C` on one line, `D ==> E ==> F` on the next, with no edge between them), which mermaid stacks as two rows. Do not join them with a subgraph: mermaid ignores `direction` when a link crosses subgraph boundaries and the layout collapses to vertical.
+**Three steps per row, and the wrap carries an arrow.** GitHub caps a README image at its content column, about 1012 px, so a six-box single row downscales until the mono tool names fall below the 75 percent zoom readability floor. Rows hold at most three steps, and when a chain wraps, an explicit right-angle elbow connects the rows so the sequence still reads as one flow. The retired mermaid layout wrapped by splitting each chain into two disconnected halves, which dropped that connector entirely.
 
-**Rendered at 2x, displayed at 1x.** Each PNG is rendered with `-s 2` and referenced from the root README with an explicit `width` equal to half its pixel width, so it maps one image pixel to one device pixel on a high-DPI screen instead of being resampled. Re-rendering at a different scale means updating those `width` attributes to match.
+**Fonts sized against the viewBox, not the pixel grid.** Labels are 26 to 30 viewBox units against canvases around 1000 units wide, displayed at the width the script prints, which keeps every label at or above 12 px when the page is viewed at 75 percent zoom. Changing box padding or label length changes the canvas width, so always take the printed widths rather than keeping the old attributes.
 
 ## What it measures, honestly
 

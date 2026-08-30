@@ -117,23 +117,23 @@ Five workflows a software engineer runs constantly, ranked by frequency. Each is
 
 **1. Review a teammate's PR, ~6 calls**
 
-<img src="benchmarks/diagrams/review-pr.png" width="665" alt="Review a PR: bb_my_prs, bb_get_pr, bb_get_pr_diff, bb_list_pr_comments, bb_post_comment, bb_approve_pr">
+<img src="benchmarks/diagrams/review-pr.svg" width="746" alt="Review a PR: bb_my_prs, bb_get_pr, bb_get_pr_diff, bb_list_pr_comments, bb_post_comment, bb_approve_pr">
 
 **2. Open a PR for your change, ~5 calls**
 
-<img src="benchmarks/diagrams/open-pr.png" width="667" alt="Open a PR: bb_list_branches, bb_get_pr_diff, jira_get_issue, bb_create_pr, jira_transition_issue">
+<img src="benchmarks/diagrams/open-pr.svg" width="710" alt="Open a PR: bb_list_branches, bb_get_pr_diff, jira_get_issue, bb_create_pr, jira_transition_issue">
 
 **3. Pick up a Jira ticket, ~6 calls**
 
-<img src="benchmarks/diagrams/pick-up-ticket.png" width="719" alt="Pick up a ticket: jira_search, jira_get_issue, jira_get_links, jira_get_transitions, jira_transition_issue, jira_add_comment">
+<img src="benchmarks/diagrams/pick-up-ticket.svg" width="863" alt="Pick up a ticket: jira_search, jira_get_issue, jira_get_links, jira_get_transitions, jira_transition_issue, jira_add_comment">
 
 **4. Investigate a bug across PR, ticket, and docs, ~6 calls**
 
-<img src="benchmarks/diagrams/investigate-bug.png" width="673" alt="Investigate a bug: jira_get_issue, jira_get_links, bb_list_prs, bb_get_pr_diff, confluence_search, confluence_get_page">
+<img src="benchmarks/diagrams/investigate-bug.svg" width="781" alt="Investigate a bug: jira_get_issue, jira_get_links, bb_list_prs, bb_get_pr_diff, confluence_search, confluence_get_page">
 
 **5. Update a runbook, ~4 calls**
 
-<img src="benchmarks/diagrams/update-runbook.png" width="498" alt="Update a runbook: confluence_search, confluence_get_page, confluence_get_page_storage, confluence_patch_page">
+<img src="benchmarks/diagrams/update-runbook.svg" width="689" alt="Update a runbook: confluence_search, confluence_get_page, confluence_get_page_storage, confluence_patch_page">
 
 About 27 calls across five everyday tasks. The schema pays for itself in the first one; the rest run ~60% leaner the whole way.
 

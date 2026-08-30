@@ -1,8 +1,0 @@
-flowchart LR
-  A["<b>Confirm branch</b><br/><span style='font-size:13px;color:#64748b'>bb_list_branches</span>"]
-  B["<b>Sanity check</b><br/><span style='font-size:13px;color:#64748b'>bb_get_pr_diff</span>"]
-  C["<b>The ticket</b><br/><span style='font-size:13px;color:#64748b'>jira_get_issue</span>"]
-  D["<b>Open the PR</b><br/><span style='font-size:13px;color:#64748b'>bb_create_pr</span>"]
-  E["<b>Move to In Review</b><br/><span style='font-size:13px;color:#64748b'>jira_transition_issue</span>"]
-  A ==> B ==> C
-  D ==> E

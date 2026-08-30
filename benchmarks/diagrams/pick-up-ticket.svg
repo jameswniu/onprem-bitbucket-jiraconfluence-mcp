@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1183 326" role="img" aria-label="jira_search then jira_get_issue then jira_get_links then jira_get_transitions then jira_transition_issue then jira_add_comment" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12161c"/><stop offset="1" stop-color="#080a0d"/></linearGradient></defs>
+<rect width="1183" height="326" fill="url(#g)"/>
+<rect x="12" y="30" width="229" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="127" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Find next</text>
+<text x="127" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_search</text>
+<line x1="247" y1="78" x2="269" y2="78" stroke="#7d8896" stroke-width="3"/>
+<path d="M 269 71 L 281 78 L 269 85 Z" fill="#7d8896"/>
+<rect x="283" y="30" width="278" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="422" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Read it</text>
+<text x="422" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_get_issue</text>
+<line x1="567" y1="78" x2="589" y2="78" stroke="#7d8896" stroke-width="3"/>
+<path d="M 589 71 L 601 78 L 589 85 Z" fill="#7d8896"/>
+<rect x="603" y="30" width="278" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="742" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Check blockers</text>
+<text x="742" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_get_links</text>
+<rect x="12" y="200" width="374" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="199" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Available states</text>
+<text x="199" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_get_transitions</text>
+<line x1="392" y1="248" x2="414" y2="248" stroke="#7d8896" stroke-width="3"/>
+<path d="M 414 241 L 426 248 L 414 255 Z" fill="#7d8896"/>
+<rect x="428" y="200" width="391" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="624" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Move to In Progress</text>
+<text x="624" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_transition_issue</text>
+<line x1="825" y1="248" x2="847" y2="248" stroke="#7d8896" stroke-width="3"/>
+<path d="M 847 241 L 859 248 L 847 255 Z" fill="#7d8896"/>
+<rect x="861" y="200" width="310" height="96" fill="#141d27" stroke="#199e70" stroke-width="2.5"/>
+<text x="1016" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Note the plan</text>
+<text x="1016" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">jira_add_comment</text>
+<path d="M 742 126 V 163 H 199 V 196" fill="none" stroke="#7d8896" stroke-width="3"/>
+<path d="M 192 186 L 199 198 L 206 186 Z" fill="#7d8896"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 326" role="img" aria-label="confluence_search then confluence_get_page then confluence_get_page_storage then confluence_patch_page" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12161c"/><stop offset="1" stop-color="#080a0d"/></linearGradient></defs>
+<rect width="944" height="326" fill="url(#g)"/>
+<rect x="12" y="30" width="326" height="96" fill="#141d27" stroke="#d95926" stroke-width="2.5"/>
+<text x="175" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Find the page</text>
+<text x="175" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">confluence_search</text>
+<line x1="344" y1="78" x2="366" y2="78" stroke="#7d8896" stroke-width="3"/>
+<path d="M 366 71 L 378 78 L 366 85 Z" fill="#7d8896"/>
+<rect x="380" y="30" width="358" height="96" fill="#141d27" stroke="#d95926" stroke-width="2.5"/>
+<text x="559" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Read it</text>
+<text x="559" y="106" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">confluence_get_page</text>
+<rect x="12" y="200" width="487" height="96" fill="#141d27" stroke="#d95926" stroke-width="2.5"/>
+<text x="256" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Raw storage</text>
+<text x="256" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">confluence_get_page_storage</text>
+<line x1="505" y1="248" x2="527" y2="248" stroke="#7d8896" stroke-width="3"/>
+<path d="M 527 241 L 539 248 L 527 255 Z" fill="#7d8896"/>
+<rect x="541" y="200" width="391" height="96" fill="#141d27" stroke="#d95926" stroke-width="2.5"/>
+<text x="736" y="240" text-anchor="middle" font-size="30" font-weight="700" fill="#f3f6f9">Patch in place</text>
+<text x="736" y="276" text-anchor="middle" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9aa5b1">confluence_patch_page</text>
+<path d="M 559 126 V 163 H 256 V 196" fill="none" stroke="#7d8896" stroke-width="3"/>
+<path d="M 249 186 L 256 198 L 263 186 Z" fill="#7d8896"/>
+</svg>
